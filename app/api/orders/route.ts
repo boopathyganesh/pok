@@ -15,9 +15,9 @@ export async function GET(request: NextRequest) {
 
         let orders
         if (limit) {
-            orders = await getRecentOrders(session.user.id, parseInt(limit))
+            orders = await getRecentOrders(parseInt(limit))
         } else {
-            orders = await getOrders(session.user.id)
+            orders = await getOrders()
         }
 
         return NextResponse.json(orders)

@@ -14,7 +14,7 @@ export async function GET(
         }
 
         const { id } = await params
-        const dish = await getDishById(id, session.user.id)
+        const dish = await getDishById(id)
 
         if (!dish) {
             return NextResponse.json({ error: "Dish not found" }, { status: 404 })
@@ -41,7 +41,7 @@ export async function PATCH(
         const { id } = await params
         const body = await request.json()
 
-        const dish = await updateDish(id, session.user.id, body)
+        const dish = await updateDish(id, body)
 
         if (!dish) {
             return NextResponse.json({ error: "Dish not found" }, { status: 404 })
@@ -66,7 +66,7 @@ export async function DELETE(
         }
 
         const { id } = await params
-        const success = await deleteDish(id, session.user.id)
+        const success = await deleteDish(id)
 
         if (!success) {
             return NextResponse.json({ error: "Dish not found" }, { status: 404 })

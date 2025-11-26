@@ -14,7 +14,7 @@ export async function GET(
         }
 
         const { id } = await params
-        const order = await getOrderById(id, session.user.id)
+        const order = await getOrderById(id)
 
         if (!order) {
             return NextResponse.json({ error: "Order not found" }, { status: 404 })
@@ -45,7 +45,7 @@ export async function PATCH(
             return NextResponse.json({ error: "Status is required" }, { status: 400 })
         }
 
-        const order = await updateOrderStatus(id, body.status, session.user.id)
+        const order = await updateOrderStatus(id, body.status)
 
         if (!order) {
             return NextResponse.json({ error: "Order not found" }, { status: 404 })
@@ -70,7 +70,7 @@ export async function DELETE(
         }
 
         const { id } = await params
-        const success = await deleteOrder(id, session.user.id)
+        const success = await deleteOrder(id)
 
         if (!success) {
             return NextResponse.json({ error: "Order not found" }, { status: 404 })

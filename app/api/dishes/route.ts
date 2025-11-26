@@ -16,11 +16,11 @@ export async function GET(request: NextRequest) {
 
         let dishes
         if (search) {
-            dishes = await searchDishes(session.user.id, search)
+            dishes = await searchDishes(search)
         } else if (available === "true") {
-            dishes = await getAvailableDishes(session.user.id)
+            dishes = await getAvailableDishes()
         } else {
-            dishes = await getDishes(session.user.id)
+            dishes = await getDishes()
         }
 
         return NextResponse.json(dishes)

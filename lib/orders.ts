@@ -19,11 +19,10 @@ const supabaseAdmin = createClient(
     }
 )
 
-export async function getOrders(userId: string): Promise<Order[]> {
+export async function getOrders(): Promise<Order[]> {
     const { data, error } = await supabaseAdmin
         .from("orders")
         .select("*")
-        .eq("user_id", userId)
         .order("created_at", { ascending: false })
 
     if (error) {
@@ -34,12 +33,11 @@ export async function getOrders(userId: string): Promise<Order[]> {
     return data || []
 }
 
-export async function getOrderById(id: string, userId: string): Promise<Order | null> {
+export async function getOrderById(id: string): Promise<Order | null> {
     const { data, error } = await supabaseAdmin
         .from("orders")
         .select("*")
         .eq("id", id)
-        .eq("user_id", userId)
         .single()
 
     if (error) {
@@ -78,14 +76,12 @@ export async function createOrder(
 
 export async function updateOrderStatus(
     id: string,
-    status: Order["status"],
-    userId: string
+    status: Order["status"]
 ): Promise<Order | null> {
     const { data, error } = await supabaseAdmin
         .from("orders")
         .update({ status, updated_at: new Date().toISOString() })
         .eq("id", id)
-        .eq("user_id", userId)
         .select()
         .single()
 
@@ -97,12 +93,11 @@ export async function updateOrderStatus(
     return data
 }
 
-export async function deleteOrder(id: string, userId: string): Promise<boolean> {
+export async function deleteOrder(id: string): Promise<boolean> {
     const { error } = await supabaseAdmin
         .from("orders")
         .delete()
         .eq("id", id)
-        .eq("user_id", userId)
 
     if (error) {
         console.error("Error deleting order:", error)
@@ -112,11 +107,10 @@ export async function deleteOrder(id: string, userId: string): Promise<boolean> 
     return true
 }
 
-export async function getDashboardStats(userId: string): Promise<DashboardStats> {
+export async function getDashboardStats(): Promise<DashboardStats> {
     const { data: orders, error } = await supabaseAdmin
         .from("orders")
         .select("status, total")
-        .eq("user_id", userId)
 
     if (error || !orders) {
         console.error("Error fetching dashboard stats:", error)
@@ -143,11 +137,10 @@ export async function getDashboardStats(userId: string): Promise<DashboardStats>
     }
 }
 
-export async function getRecentOrders(userId: string, limit: number = 5): Promise<Order[]> {
+export async function getRecentOrders(limit: number = 5): Promise<Order[]> {
     const { data, error } = await supabaseAdmin
         .from("orders")
         .select("*")
-        .eq("user_id", userId)
         .order("created_at", { ascending: false })
         .limit(limit)
 

@@ -13,11 +13,10 @@ const supabaseAdmin = createClient(
     }
 )
 
-export async function getDishes(userId: string): Promise<Dish[]> {
+export async function getDishes(): Promise<Dish[]> {
     const { data, error } = await supabaseAdmin
         .from("dishes")
         .select("*")
-        .eq("user_id", userId)
         .order("category", { ascending: true })
         .order("name", { ascending: true })
 
@@ -29,11 +28,10 @@ export async function getDishes(userId: string): Promise<Dish[]> {
     return data || []
 }
 
-export async function getAvailableDishes(userId: string): Promise<Dish[]> {
+export async function getAvailableDishes(): Promise<Dish[]> {
     const { data, error } = await supabaseAdmin
         .from("dishes")
         .select("*")
-        .eq("user_id", userId)
         .eq("is_available", true)
         .order("category", { ascending: true })
         .order("name", { ascending: true })
@@ -46,12 +44,11 @@ export async function getAvailableDishes(userId: string): Promise<Dish[]> {
     return data || []
 }
 
-export async function getDishById(id: string, userId: string): Promise<Dish | null> {
+export async function getDishById(id: string): Promise<Dish | null> {
     const { data, error } = await supabaseAdmin
         .from("dishes")
         .select("*")
         .eq("id", id)
-        .eq("user_id", userId)
         .single()
 
     if (error) {
@@ -89,7 +86,6 @@ export async function createDish(
 
 export async function updateDish(
     id: string,
-    userId: string,
     updates: Partial<Omit<Dish, "id" | "created_at" | "updated_at" | "user_id">>
 ): Promise<Dish | null> {
     const { data, error } = await supabaseAdmin
@@ -99,7 +95,6 @@ export async function updateDish(
             updated_at: new Date().toISOString(),
         })
         .eq("id", id)
-        .eq("user_id", userId)
         .select()
         .single()
 
@@ -111,12 +106,11 @@ export async function updateDish(
     return data
 }
 
-export async function deleteDish(id: string, userId: string): Promise<boolean> {
+export async function deleteDish(id: string): Promise<boolean> {
     const { error } = await supabaseAdmin
         .from("dishes")
         .delete()
         .eq("id", id)
-        .eq("user_id", userId)
 
     if (error) {
         console.error("Error deleting dish:", error)
@@ -126,11 +120,10 @@ export async function deleteDish(id: string, userId: string): Promise<boolean> {
     return true
 }
 
-export async function searchDishes(userId: string, query: string): Promise<Dish[]> {
+export async function searchDishes(query: string): Promise<Dish[]> {
     const { data, error } = await supabaseAdmin
         .from("dishes")
         .select("*")
-        .eq("user_id", userId)
         .eq("is_available", true)
         .ilike("name", `%${query}%`)
         .order("name", { ascending: true })
