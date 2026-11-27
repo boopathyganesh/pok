@@ -506,15 +506,29 @@ export default function AdminPage() {
                                                 </div>
                                             </div>
                                             <div className="mt-4 flex items-center justify-between">
-                                                <Button
-                                                    variant="ghost"
-                                                    size="sm"
+                                                {/* Availability toggle (card view) */}
+                                                <button
+                                                    type="button"
                                                     onClick={() => toggleAvailability(dish)}
-                                                    className={dish.is_available ? "text-emerald-600" : "text-muted-foreground"}
+                                                    className={`inline-flex items-center gap-2 rounded-full border px-2 py-1 text-xs font-medium transition-colors ${dish.is_available
+                                                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600"
+                                                        : "border-muted bg-muted text-muted-foreground"
+                                                        }`}
+                                                    aria-pressed={dish.is_available}
                                                 >
-                                                    <Check className="mr-1 h-4 w-4" />
-                                                    {dish.is_available ? "Available" : "Unavailable"}
-                                                </Button>
+                                                    <div
+                                                        className={`h-4 w-7 rounded-full border transition-colors ${dish.is_available
+                                                            ? "border-emerald-500 bg-emerald-500/80"
+                                                            : "border-muted bg-muted"
+                                                            }`}
+                                                    >
+                                                        <div
+                                                            className={`h-3 w-3 rounded-full bg-white shadow transition-transform ${dish.is_available ? "translate-x-3" : "translate-x-0.5"
+                                                                }`}
+                                                        />
+                                                    </div>
+                                                    <span>{dish.is_available ? "Available" : "Unavailable"}</span>
+                                                </button>
                                                 <div className="flex gap-1">
                                                     <Button variant="ghost" size="icon" onClick={() => handleEdit(dish)}>
                                                         <Pencil className="h-4 w-4" />

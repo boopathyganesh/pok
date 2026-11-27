@@ -39,3 +39,16 @@ export interface Dish {
     created_at: string
     updated_at: string
 }
+
+export interface Investment {
+    id: string
+    name: string
+    amount: number
+    purchase_date: string
+    payment_mode: 'cash' | 'upi' | 'card' | 'other'
+    paid_by: 'chitra' | 'santhiya' | 'other'
+    notes?: string
+    user_id: string
+    created_at: string
+    updated_at: string
+}

@@ -11,7 +11,8 @@ import {
     Menu,
     X,
     Package,
-    UtensilsCrossed
+    UtensilsCrossed,
+    TrendingUp
 } from "lucide-react"
 import { useState } from "react"
 import { Button } from "./ui/button"
@@ -36,6 +37,11 @@ const navItems = [
         title: "Menu Admin",
         href: "/admin",
         icon: UtensilsCrossed,
+    },
+    {
+        title: "Investments",
+        href: "/investments",
+        icon: TrendingUp,
     },
 ]
 
